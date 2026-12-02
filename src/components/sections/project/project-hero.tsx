@@ -2,36 +2,38 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { Card } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { getServerLocale } from '@/lib/i18n.server';
 import { cn } from '@/lib/utils';
 
+import { ProjectHeroCarousel } from './project-hero-carousel';
+
 interface ProjectHeroProps {
-  slug: string;
   name: string;
   liveUrl: string;
   sourceUrl: string;
   coverImage: string;
+  heroPreview?: string;
+  heroPreviews?: string[];
   longDescription: string;
   wrapperClassName?: string;
   imageClassName?: string;
 }
 
 const ProjectHero = async ({
-  slug,
   name,
   liveUrl,
   sourceUrl,
   coverImage,
+  heroPreview,
+  heroPreviews,
   longDescription,
   wrapperClassName,
   imageClassName,
 }: ProjectHeroProps) => {
   const locale = await getServerLocale();
   const isPt = locale === 'pt-BR';
-  const isMikeScales = slug === 'mikescales';
-  const isVrib = slug === 'vrib';
-  const hasScrollablePreview = isMikeScales || isVrib;
+  const previewImages =
+    heroPreviews ?? (heroPreview ? [heroPreview] : undefined);
 
   return (
     <section className="hero-padding">
@@ -61,26 +63,10 @@ const ProjectHero = async ({
         </div>
       </div>
       <div className="bigger-container my-15 md:my-18">
-        <Card className="flex aspect-video items-center justify-center overflow-hidden p-0">
-          {hasScrollablePreview ? (
-            <ScrollArea className="size-full overflow-x-hidden">
-              <div className="bg-muted relative min-h-full w-full">
-                <img
-                  src={
-                    isMikeScales
-                      ? '/images/projects/mikescales/streamline-home.png'
-                      : coverImage
-                  }
-                  alt={`${name} full page preview`}
-                  width={219}
-                  height={1024}
-                  className="block h-auto w-full object-top"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-            </ScrollArea>
-          ) : (
+        {previewImages?.length ? (
+          <ProjectHeroCarousel name={name} images={previewImages} />
+        ) : (
+          <Card className="flex aspect-video items-center justify-center overflow-hidden p-0">
             <div className={cn('relative size-full', wrapperClassName)}>
               <Image
                 src={coverImage}
@@ -90,8 +76,8 @@ const ProjectHero = async ({
                 priority
               />
             </div>
-          )}
-        </Card>
+          </Card>
+        )}
       </div>
 
       <p className="text-muted-foreground container text-lg leading-7">

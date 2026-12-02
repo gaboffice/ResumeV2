@@ -46,11 +46,12 @@ export default async function ProjectPage({
   return (
     <article>
       <ProjectHero
-        slug={frontmatter.slug}
         name={frontmatter.name}
         liveUrl={frontmatter.liveUrl}
         sourceUrl={frontmatter.sourceUrl}
         coverImage={frontmatter.image}
+        heroPreview={frontmatter.heroPreview}
+        heroPreviews={frontmatter.heroPreviews}
         longDescription={frontmatter.longDescription}
         wrapperClassName={frontmatter.wrapperClassName}
         imageClassName={frontmatter.imageClassName}

@@ -14,6 +14,8 @@ export interface ProjectFrontmatter {
   description: string;
   href: string;
   image: string;
+  heroPreview?: string;
+  heroPreviews?: string[];
   wrapperClassName?: string;
   imageClassName?: string;
   category: 'featured' | 'open-source' | 'personal';

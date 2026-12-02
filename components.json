@@ -24,6 +24,7 @@
       "headers": {
         "Authorization": "Bearer ${sk_live_tHXolg5p7mvsKeyF-o6Hb5YNYTUk_oc7}"
       }
-    }
+    },
+    "@reui": "https://reui.io/r/{style}/{name}.json"
   }
 }
