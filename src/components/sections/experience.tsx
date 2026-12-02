@@ -7,6 +7,8 @@ import { useState } from 'react';
 import { useLanguage } from '@/components/providers/language-provider';
 import { cn } from '@/lib/utils';
 
+
+
 const skills = [
   'React / Next.js',
   'TypeScript / JavaScript (ES6+)',
@@ -23,23 +25,23 @@ const skills = [
 
 const experiences = [
   {
-    company: 'Cactus Plant',
-    href: 'https://cactusplant.com',
-    role: 'Full-stack developer',
-    period: '2024 - Present',
+    company: 'Oper',
+    href: 'https://useoper.com/',
+    role: 'UI/UX Product Designer',
+    period: '01/2026 - Present',
     skills: [0, 1, 2, 4, 6, 7, 8, 9, 10], // Full-stack: most skills
   },
   {
-    company: 'Happy Stats',
-    href: 'https://happystats.io',
-    role: 'Full-stack developer',
+    company: 'VRIB',
+    href: 'https://vrib.bb/',
+    role: 'UI/UX Designer - Home page',
     period: '2023 - 2024',
     skills: [0, 1, 5, 6, 7, 8, 9], // Full-stack: API, DB, Auth
   },
   {
-    company: 'JustOS',
-    href: 'https://justos.dev',
-    role: 'Frontend developer',
+    company: 'Mike scales',
+    href: '/projects/mikescales',
+    role: 'UI/UX Designer - Home page',
     period: '2021 - 2023',
     skills: [0, 1, 2, 3, 4, 5], // Frontend focused
   },
@@ -84,7 +86,8 @@ const Experience = () => {
                     href={exp.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline inline-block"
+                    className="link-underline notranslate inline-block"
+                    translate="no"
                   >
                     {exp.company}
                   </Link>

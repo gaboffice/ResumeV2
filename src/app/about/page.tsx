@@ -23,7 +23,7 @@ export default async function AboutPage() {
   const isPt = locale === 'pt-BR';
   const allProjects = await getAllProjects();
   const currentlyBuilding = allProjects.filter((p) =>
-    ['echo-ui', 'justos'].includes(p.slug),
+    ['oper', 'mikescales'].includes(p.slug),
   );
 
   return (

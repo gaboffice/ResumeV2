@@ -68,7 +68,7 @@ const ProjectHero = async ({
                 <img
                   src={
                     isMikeScales
-                      ? '/images/projects/justos/streamline-home.png'
+                      ? '/images/projects/mikescales/streamline-home.png'
                       : coverImage
                   }
                   alt={`${name} full page preview`}
