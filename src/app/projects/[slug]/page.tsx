@@ -52,6 +52,8 @@ export default async function ProjectPage({
         coverImage={frontmatter.image}
         heroPreview={frontmatter.heroPreview}
         heroPreviews={frontmatter.heroPreviews}
+        heroInteractiveUrl={frontmatter.heroInteractiveUrl}
+        heroInteractiveImage={frontmatter.heroInteractiveImage}
         longDescription={frontmatter.longDescription}
         wrapperClassName={frontmatter.wrapperClassName}
         imageClassName={frontmatter.imageClassName}

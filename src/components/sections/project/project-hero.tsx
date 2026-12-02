@@ -6,6 +6,7 @@ import { getServerLocale } from '@/lib/i18n.server';
 import { cn } from '@/lib/utils';
 
 import { ProjectHeroCarousel } from './project-hero-carousel';
+import { ProjectHeroLivePreview } from './project-hero-live-preview';
 
 interface ProjectHeroProps {
   name: string;
@@ -14,6 +15,8 @@ interface ProjectHeroProps {
   coverImage: string;
   heroPreview?: string;
   heroPreviews?: string[];
+  heroInteractiveUrl?: string;
+  heroInteractiveImage?: string;
   longDescription: string;
   wrapperClassName?: string;
   imageClassName?: string;
@@ -26,6 +29,8 @@ const ProjectHero = async ({
   coverImage,
   heroPreview,
   heroPreviews,
+  heroInteractiveUrl,
+  heroInteractiveImage,
   longDescription,
   wrapperClassName,
   imageClassName,
@@ -63,7 +68,13 @@ const ProjectHero = async ({
         </div>
       </div>
       <div className="bigger-container my-15 md:my-18">
-        {previewImages?.length ? (
+        {heroInteractiveUrl || heroInteractiveImage ? (
+          <ProjectHeroLivePreview
+            title={name}
+            url={heroInteractiveUrl ?? liveUrl}
+            imageSrc={heroInteractiveImage}
+          />
+        ) : previewImages?.length ? (
           <ProjectHeroCarousel name={name} images={previewImages} />
         ) : (
           <Card className="flex aspect-video items-center justify-center overflow-hidden p-0">
