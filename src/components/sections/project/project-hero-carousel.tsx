@@ -11,12 +11,19 @@ import {
 } from '@/components/ui/carousel';
 import { cn } from '@/lib/utils';
 
+import { ProjectHeroBrowserFrame } from './project-hero-browser-frame';
+
 interface ProjectHeroCarouselProps {
   name: string;
   images: string[];
+  liveUrl: string;
 }
 
-export function ProjectHeroCarousel({ name, images }: ProjectHeroCarouselProps) {
+export function ProjectHeroCarousel({
+  name,
+  images,
+  liveUrl,
+}: ProjectHeroCarouselProps) {
   const [mainApi, setMainApi] = useState<CarouselApi>();
   const [thumbApi, setThumbApi] = useState<CarouselApi>();
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -49,33 +56,35 @@ export function ProjectHeroCarousel({ name, images }: ProjectHeroCarouselProps) 
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <Carousel
-        setApi={setMainApi}
-        className="bg-card w-full overflow-hidden rounded-3xl border shadow-xs"
-        opts={{ duration: 35, align: 'start' }}
-      >
-        <CarouselContent className="-ml-0">
-          {images.map((src, index) => (
-            <CarouselItem
-              key={src}
-              className="!basis-full !pl-0 backface-hidden [transform:translateZ(0)]"
-            >
-              <Card className="border-0 shadow-xs flex aspect-[1440/1024] items-stretch overflow-hidden rounded-none p-0 py-0">
-                <img
-                  src={src}
-                  alt={`${name} preview ${index + 1}`}
-                  width={1440}
-                  height={1024}
-                  draggable={false}
-                  className="bg-card block size-full object-cover object-top select-none"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
-              </Card>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </Carousel>
+      <ProjectHeroBrowserFrame url={liveUrl}>
+        <Carousel
+          setApi={setMainApi}
+          className="w-full overflow-hidden"
+          opts={{ duration: 35, align: 'start' }}
+        >
+          <CarouselContent className="-ml-0">
+            {images.map((src, index) => (
+              <CarouselItem
+                key={src}
+                className="!basis-full !pl-0 backface-hidden [transform:translateZ(0)]"
+              >
+                <Card className="flex aspect-[1440/1024] items-stretch overflow-hidden rounded-none border-0 p-0 py-0 shadow-none">
+                  <img
+                    src={src}
+                    alt={`${name} preview ${index + 1}`}
+                    width={1440}
+                    height={1024}
+                    draggable={false}
+                    className="bg-card block size-full object-cover object-top select-none"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </Card>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </ProjectHeroBrowserFrame>
 
       {images.length > 1 && (
         <Carousel

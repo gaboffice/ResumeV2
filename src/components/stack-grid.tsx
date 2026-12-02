@@ -12,12 +12,14 @@ import { cn } from '@/lib/utils';
 interface StackGridProps {
   stack: string[];
   title?: string;
+  layout?: 'default' | 'project';
   className?: string;
 }
 
 export function StackGrid({
   stack,
   title = 'My stack',
+  layout = 'default',
   className,
 }: StackGridProps) {
   const { locale } = useLanguage();
@@ -26,9 +28,14 @@ export function StackGrid({
 
   return (
     <section
-      className={cn('section-padding bigger-container space-y-10', className)}
+      className={cn(
+        'section-padding bigger-container space-y-10 notranslate',
+        layout === 'project' && 'pt-0!',
+        className,
+      )}
+      translate="no"
     >
-      <h2 className="container text-2xl leading-none">
+      <h2 className="text-2xl leading-none" translate="no">
         {title === 'My stack' && isPt ? 'Minha stack' : title}
       </h2>
       <ul

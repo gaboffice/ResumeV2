@@ -39,6 +39,9 @@ const ProjectHero = async ({
   const isPt = locale === 'pt-BR';
   const previewImages =
     heroPreviews ?? (heroPreview ? [heroPreview] : undefined);
+  const hasBrowserPreview =
+    Boolean(heroInteractiveUrl || heroInteractiveImage) ||
+    Boolean(previewImages?.length);
 
   return (
     <section className="hero-padding">
@@ -48,20 +51,26 @@ const ProjectHero = async ({
         </h1>
 
         <div className="flex items-center gap-4">
-          <Link
-            href={liveUrl}
-            className="link-underline text-lg leading-none"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {isPt ? 'Ver online' : 'View live'}
-          </Link>
-          <div className="bg-border h-4 w-px" />
+          {!hasBrowserPreview ? (
+            <>
+              <Link
+                href={liveUrl}
+                className="link-underline text-lg leading-none"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {isPt ? 'Ver online' : 'View live'}
+              </Link>
+              <div className="bg-border h-4 w-px" />
+            </>
+          ) : null}
           <Link
             href={sourceUrl}
             className="link-underline text-lg leading-none"
-            target="_blank"
-            rel="noopener noreferrer"
+            target={sourceUrl.startsWith('/') ? undefined : '_blank'}
+            rel={
+              sourceUrl.startsWith('/') ? undefined : 'noopener noreferrer'
+            }
           >
             {isPt ? 'Codigo fonte' : 'Source code'}
           </Link>
@@ -75,7 +84,11 @@ const ProjectHero = async ({
             imageSrc={heroInteractiveImage}
           />
         ) : previewImages?.length ? (
-          <ProjectHeroCarousel name={name} images={previewImages} />
+          <ProjectHeroCarousel
+            name={name}
+            images={previewImages}
+            liveUrl={liveUrl}
+          />
         ) : (
           <Card className="flex aspect-video items-center justify-center overflow-hidden p-0">
             <div className={cn('relative size-full', wrapperClassName)}>

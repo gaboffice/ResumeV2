@@ -62,7 +62,7 @@ export default async function ProjectPage({
       <StackGrid
         stack={frontmatter.stack}
         title={isPt ? 'Stack do projeto' : 'Project stack'}
-        className="hero-padding pt-0!"
+        layout="project"
       />
 
       <ProjectDetails
