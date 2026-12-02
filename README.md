@@ -1,39 +1,27 @@
-# Echo NextJS Template
+# ResumeV2
 
-Echo NextJS Template is a premium template built by https://www.shadcnblocks.com
+Portfolio of [Gabriel Silva](https://www.linkedin.com/in/gabosilva/) — product and UI/UX designer.
 
-- [Demo](https://echo-nextjs-template.vercel.app/)
-- [Documentation](https://docs.shadcnblocks.com/templates/getting-started)
-
-## Screenshot
-
-![Echo NextJS Template screenshot](./public/og-image.jpg)
-
-## Getting Started
+## Develop
 
 ```bash
 npm install
-```
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Tech Stack
+## Stack
 
-- Nextjs 16 / App Router
-- Tailwind 4
+- Next.js (App Router)
+- Tailwind CSS 4
 - shadcn/ui
+- MDX for projects and articles
 
-## Static Export Support
+## Environment
 
-This template is configured to support static export by default, making it easy to deploy on various platforms including Cloudflare Pages, GitHub Pages, and other static hosting providers.
-
-To build for static export:
+Optional production URL for metadata and Open Graph:
 
 ```bash
-npm run build
-# The output will be in the '.next' directory
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
 ```

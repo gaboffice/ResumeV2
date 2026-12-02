@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* StyleGlide */
+  /* Typography */
   --display-weight: 500;
   --text-weight: 500;
   --font-display: var(--font-funnel-sans);

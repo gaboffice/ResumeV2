@@ -8,9 +8,9 @@ import Footer from '@/components/layout/footer';
 import Navbar from '@/components/layout/navbar';
 import { AutoPageTranslate } from '@/components/providers/auto-page-translate';
 import { LanguageProvider } from '@/components/providers/language-provider';
-import { StyleGlideProvider } from '@/components/providers/styleglide-provider';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { SITE } from '@/lib/constants';
 import { getServerLocale } from '@/lib/i18n.server';
 
 const funnelSans = Funnel_Sans({
@@ -20,26 +20,24 @@ const funnelSans = Funnel_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://echo-nextjs-template.vercel.app'),
+  metadataBase: new URL(SITE.url),
   title: {
-    default: 'Echo - Modern Next.js Template',
-    template: '%s | Echo',
+    default: SITE.title,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    'A modern, fully featured Next.js template built with Shadcn/UI, TailwindCSS and TypeScript, perfect for your next web application.',
+  description: SITE.description,
   keywords: [
+    'Gabriel Silva',
+    'Product design',
+    'UI/UX',
+    'Portfolio',
+    'São Paulo',
+    'Figma',
     'Next.js',
-    'React',
-    'JavaScript',
-    'TypeScript',
-    'TailwindCSS',
-    'Template',
-    'Shadcn/UI',
-    'Web Development',
   ],
-  authors: [{ name: 'Echo' }],
-  creator: 'Echo',
-  publisher: 'Echo',
+  authors: [{ name: SITE.name }],
+  creator: SITE.name,
+  publisher: SITE.name,
   robots: {
     index: true,
     follow: true,
@@ -57,28 +55,25 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://echo-nextjs-template.vercel.app',
-    siteName: 'Echo',
-    title: 'Echo - Modern Next.js Template',
-    description:
-      'A modern, fully featured Next.js template built with Shadcn/UI, TailwindCSS and TypeScript, perfect for your next web application.',
+    locale: SITE.locale,
+    url: SITE.url,
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Echo - Modern Next.js Template',
+        alt: SITE.title,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Echo - Modern Next.js Template',
-    description:
-      'A modern, fully featured Next.js template built with Shadcn/UI, TailwindCSS and TypeScript, perfect for your next web application.',
+    title: SITE.title,
+    description: SITE.description,
     images: ['/og-image.jpg'],
-    creator: '@echo',
   },
 };
 
@@ -101,23 +96,19 @@ export default async function RootLayout({
         >
           <NuqsAdapter>
             <TooltipProvider delayDuration={300}>
-              {/* <NavigationProvider> */}
               <LanguageProvider initialLocale={locale}>
                 <AutoPageTranslate />
-                <StyleGlideProvider />
                 <Navbar />
                 <main className="flex-1">{children}</main>
                 <Footer />
               </LanguageProvider>
 
-              {/* Fixed bottom blur overlay for premium feel */}
               <div
                 className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 h-10 md:h-16"
                 aria-hidden="true"
               >
                 <div className="from-background/50 h-full w-full bg-gradient-to-t to-transparent backdrop-blur-[2px]" />
               </div>
-              {/* </NavigationProvider> */}
             </TooltipProvider>
           </NuqsAdapter>
         </ThemeProvider>

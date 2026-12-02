@@ -12,7 +12,10 @@ const Footer = () => {
   return (
     <footer className="section-padding container space-y-37.5 pb-16!">
       <div className="flex justify-center">
-        <Link href="gabo04.office@gmail.com" className="link-underline text-lg">
+        <Link
+          href="mailto:gabo04.office@gmail.com"
+          className="link-underline text-lg"
+        >
           gabo04.office@gmail.com
         </Link>
       </div>

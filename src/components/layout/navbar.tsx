@@ -4,16 +4,18 @@ import {
   GalleryVerticalEnd,
   Home,
   type LucideIcon,
+  Linkedin,
   UserRound,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 
-import { GitHubIcon, XIcon } from '@/components/icons';
+import { GitHubIcon } from '@/components/icons';
 import { LanguageToggle } from '@/components/layout/language-toggle';
 import { useLanguage } from '@/components/providers/language-provider';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
+import { GITHUB_REPO_URL } from '@/lib/constants';
 
 const MotionLink = motion.create(Link);
 
@@ -102,14 +104,14 @@ const Navbar = () => {
             variant="muted"
             size="icon-lg"
             className="xs:flex hidden rounded-full"
-            tooltip={isPt ? 'Siga no X' : 'Follow us on X'}
+            tooltip={isPt ? 'LinkedIn' : 'LinkedIn'}
             asChild
           >
             <MotionLink
-              href="https://x.com"
+              href="https://www.linkedin.com/in/gabosilva/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="X (Twitter)"
+              aria-label="LinkedIn"
               initial="idle"
               whileTap="tap"
             >
@@ -117,7 +119,7 @@ const Navbar = () => {
                 variants={iconVariants}
                 transition={{ type: 'spring', stiffness: 400, damping: 17 }}
               >
-                <XIcon className="size-[18px]" />
+                <Linkedin className="size-[18px]" />
               </motion.div>
             </MotionLink>
           </Button>
@@ -125,14 +127,14 @@ const Navbar = () => {
             variant="muted"
             size="lg"
             className="rounded-full ps-2! pe-4!"
-            tooltip={isPt ? 'Dê uma estrela no GitHub' : 'Star us on GitHub'}
+            tooltip={isPt ? 'Repositorio no GitHub' : 'GitHub repository'}
             asChild
           >
             <MotionLink
-              href="https://github.com"
+              href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub Stars"
+              aria-label="GitHub"
               initial="idle"
               whileTap="tap"
             >
@@ -142,9 +144,6 @@ const Navbar = () => {
               >
                 <GitHubIcon className="size-6" />
               </motion.div>
-              <span className="notranslate text-sm leading-none" translate="no">
-                11.2k
-              </span>
             </MotionLink>
           </Button>
         </div>
