@@ -10,47 +10,53 @@ import { cn } from '@/lib/utils';
 
 
 const skills = [
-  'React / Next.js',
-  'TypeScript / JavaScript (ES6+)',
-  'State management (Zustand, Redux, Context)',
-  'Responsive design & accessibility',
-  'Motion & interaction (Framer Motion, GSAP)',
-  'API integration & data fetching',
-  'Node.js / Express / Fastify',
-  'RESTful & GraphQL API design',
-  'PostgreSQL / Prisma ORM',
-  'Authentication & authorization',
-  'WebSockets & real-time systems',
+  'Visual design & layout systems',
+  'Design systems & component libraries (Figma)',
+  'Typography, color & visual hierarchy',
+  'Responsive & mobile-first UI',
+  'Interaction design & micro-interactions',
+  'Accessibility (WCAG) & inclusive design',
+  'User research & usability testing',
+  'Information architecture & user flows',
+  'Prototyping & high-fidelity mockups',
+  'Design handoff & dev collaboration',
 ];
 
 const experiences = [
   {
     company: 'Oper',
     href: 'https://useoper.com/',
-    role: 'Product Designer',
-    period: '09/2026 - 12/2026',
-    skills: [3, 4, 5, 0, 1, 2],
+    role: 'Generalist Product Designer',
+    period: '02/2026 - present',
+    skills: [1, 2, 7, 8, 9, 4, 3],
   },
   {
     company: 'VRIB',
     href: 'https://vrib.bb/',
-    role: 'UI/UX Designer - Home page',
-    period: '2023 - 2024',
-    skills: [0, 1, 5, 6, 7, 8, 9], // Full-stack: API, DB, Auth
+    role: 'UI Designer - Image layout',
+    period: '05/2025 - 08/2025',
+    skills: [0, 2, 3, 4, 7, 8, 1],
   },
   {
     company: 'Mike scales',
     href: '/projects/mikescales',
     role: 'UI/UX Designer - Home page',
-    period: '2021 - 2023',
-    skills: [0, 1, 2, 3, 4, 5], // Frontend focused
+    period: '02/2026 - 04/2026',
+    skills: [0, 1, 2, 3, 4, 8],
   },
   {
-    company: 'Freelance',
-    href: 'https://upwork.com',
-    role: 'Frontend developer',
-    period: '2019 - 2021',
-    skills: [0, 1, 3, 4, 5], // Frontend basics
+    company: 'CloQ',
+    href: 'https://cloq.app/',
+    role: 'Interaction design alongside the lead designer',
+    period: '01/2026 - 02/2026 ––– 05/2026 - 07/2026',
+    skills: [0, 3, 4, 8, 9],
+  },
+  {
+    company: 'All my work',
+    href: '/projects',
+    role: '',
+    period: '',
+    skills: [0],
   },
 ];
 
@@ -84,8 +90,12 @@ const Experience = () => {
                 >
                   <Link
                     href={exp.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={exp.href.startsWith('http') ? '_blank' : undefined}
+                    rel={
+                      exp.href.startsWith('http')
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
                     className="link-underline notranslate inline-block"
                     translate="no"
                   >

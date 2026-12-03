@@ -76,9 +76,12 @@ const Hero = () => {
       >
         <h1 className="text-3xl md:text-4xl">Gabriel Silva</h1>
         <p className="text-muted-foreground text-lg leading-none">
-          {isPt
-            ? 'Gabo is a Product and UI/UX designer in São Paulo.'
-            : 'Gabo is a Product and UI/UX designer in São Paulo.'}
+          <span className="block">
+            {isPt
+              ? 'Gabo é designer de produto e UI/UX em São Paulo.'
+              : 'Gabo is a Product and UI/UX designer in São Paulo.'}
+          </span>
+          <span className="mt-1 block">Remote-first.</span>
         </p>
       </motion.div>
 
