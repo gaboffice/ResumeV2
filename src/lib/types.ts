@@ -20,6 +20,7 @@ export interface ProjectFrontmatter {
   heroInteractiveImage?: string;
   wrapperClassName?: string;
   imageClassName?: string;
+  cardClassName?: string;
   category: 'featured' | 'open-source' | 'personal';
   // Extended fields for project detail page
   liveUrl: string;

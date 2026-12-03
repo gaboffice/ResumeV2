@@ -22,12 +22,12 @@ export function ProjectHeroLivePreview({
   return (
     <ProjectHeroBrowserFrame url={url}>
       {imageSrc ? (
-        <ScrollArea className="h-[min(78vh,900px)] w-full">
+        <ScrollArea className="h-[min(78vh,900px)] w-full [&_[data-slot=scroll-area-viewport]>div]:!block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imageSrc}
             alt={`${title} ${isPt ? 'preview da homepage' : 'homepage preview'}`}
-            className="block h-auto w-full"
+            className="block h-auto w-full max-w-full"
             decoding="async"
           />
         </ScrollArea>

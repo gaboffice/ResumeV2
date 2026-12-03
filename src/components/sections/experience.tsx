@@ -27,9 +27,9 @@ const experiences = [
   {
     company: 'Oper',
     href: 'https://useoper.com/',
-    role: 'UI/UX Product Designer',
-    period: '01/2026 - Present',
-    skills: [0, 1, 2, 4, 6, 7, 8, 9, 10], // Full-stack: most skills
+    role: 'Product Designer',
+    period: '09/2026 - 12/2026',
+    skills: [3, 4, 5, 0, 1, 2],
   },
   {
     company: 'VRIB',

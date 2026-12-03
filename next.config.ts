@@ -1,7 +1,15 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    localPatterns: [
+      {
+        pathname: '/images/**',
+      },
+    ],
+    minimumCacheTTL:
+      process.env.NODE_ENV === 'development' ? 0 : undefined,
+  },
 };
 
 export default nextConfig;

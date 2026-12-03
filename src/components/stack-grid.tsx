@@ -18,7 +18,7 @@ interface StackGridProps {
 
 export function StackGrid({
   stack,
-  title = 'My stack',
+  title = 'My Tools',
   layout = 'default',
   className,
 }: StackGridProps) {
@@ -35,9 +35,15 @@ export function StackGrid({
       )}
       translate="no"
     >
-      <h2 className="text-2xl leading-none" translate="no">
-        {title === 'My stack' && isPt ? 'Minha stack' : title}
-      </h2>
+      <div className="md:container">
+        <h2 className="text-2xl leading-none" translate="no">
+          {title === 'My Tools' && isPt
+            ? 'Minhas ferramentas'
+            : title === 'My stack' && isPt
+              ? 'Minha stack'
+              : title}
+        </h2>
+      </div>
       <ul
         className={cn(
           'flex flex-wrap items-center gap-4.25 lg:justify-between',

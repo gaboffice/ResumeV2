@@ -27,7 +27,12 @@ export const ProjectCard = ({ project, icon: Icon }: ProjectCardProps) => {
         href={`/projects/${project.slug}`}
         className="group block space-y-6"
       >
-        <Card className="xs:h-80 group flex h-62 items-center justify-center overflow-hidden p-0">
+        <Card
+          className={cn(
+            'xs:h-80 group flex h-62 items-center justify-center overflow-hidden p-0',
+            project.cardClassName,
+          )}
+        >
           <div className={cn('relative size-full', project.wrapperClassName)}>
             <Image
               src={project.image}

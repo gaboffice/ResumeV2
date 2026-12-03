@@ -6,6 +6,47 @@ import { Project, ProjectFrontmatter } from '@/lib/types';
 
 const projectsDirectory = path.join(process.cwd(), 'content/projects');
 
+async function versionPublicAsset(assetPath: string): Promise<string> {
+  if (!assetPath.startsWith('/')) {
+    return assetPath;
+  }
+
+  const filePath = path.join(process.cwd(), 'public', assetPath);
+
+  try {
+    const { mtimeMs } = await fs.stat(filePath);
+    return `${assetPath}?v=${Math.round(mtimeMs)}`;
+  } catch {
+    return assetPath;
+  }
+}
+
+async function enrichProjectFrontmatter(
+  frontmatter: ProjectFrontmatter,
+): Promise<ProjectFrontmatter> {
+  const heroPreviews = frontmatter.heroPreviews
+    ? await Promise.all(frontmatter.heroPreviews.map(versionPublicAsset))
+    : frontmatter.heroPreviews;
+
+  return {
+    ...frontmatter,
+    image: await versionPublicAsset(frontmatter.image),
+    heroPreview: frontmatter.heroPreview
+      ? await versionPublicAsset(frontmatter.heroPreview)
+      : frontmatter.heroPreview,
+    heroPreviews,
+    heroInteractiveImage: frontmatter.heroInteractiveImage
+      ? await versionPublicAsset(frontmatter.heroInteractiveImage)
+      : frontmatter.heroInteractiveImage,
+    images: await Promise.all(
+      frontmatter.images.map(async (image) => ({
+        ...image,
+        src: await versionPublicAsset(image.src),
+      })),
+    ),
+  };
+}
+
 /**
  * Get all project slugs
  */
@@ -51,7 +92,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
         return {
           slug,
           content: fileContents,
-          frontmatter,
+          frontmatter: await enrichProjectFrontmatter(frontmatter),
         };
       }
     }
@@ -80,12 +121,13 @@ export async function getAllProjects(): Promise<ProjectFrontmatter[]> {
           options: { parseFrontmatter: true },
         });
 
-        return frontmatter;
+        return enrichProjectFrontmatter(frontmatter);
       }),
     );
 
     // Sort by id
-    return projects.sort((a, b) => parseInt(a.id) - parseInt(b.id));
+    const enriched = await Promise.all(projects);
+    return enriched.sort((a, b) => parseInt(a.id) - parseInt(b.id));
   } catch (error) {
     console.error('Error reading all projects:', error);
     return [];

@@ -2,7 +2,7 @@
 id: '1'
 name: Oper
 slug: oper
-description: B2B training platform — product & UI/UX
+description: MVP for frontline training — web admin & mobile learner app
 href: '#'
 image: /images/projects/oper/cover.png
 heroPreviews:
@@ -18,8 +18,8 @@ imageClassName: ''
 category: featured
 liveUrl: https://useoper.com/
 sourceUrl: https://useoper.com/
-longDescription: Oper is a B2B platform for building, delivering, and measuring workforce training. As UI/UX Product Designer, I shaped the app from the shell outward — navigation, onboarding, admin tooling, and content workflows for teams that operate across locations and roles.
-additionalDescription: Organizations use Oper to onboard employees, run compliance programs, and keep training consistent without juggling spreadsheets and disconnected tools. The challenge was designing for two audiences at once — administrators who need power and density, and learners who need focus and clarity. I owned the information architecture and sidebar model, onboarding and product tour, AI-assisted authoring, the split-view lesson editor, and the dashboard and library patterns you see in MVP Rev01. Each flow was prototyped and specified in Figma, then iterated with engineering so new modules could plug into the same layout, typography, and component language. The goal was never decoration for its own sake — it was reducing time-to-first-lesson, making complex tables scannable, and giving content teams a credible path from document upload to published training.
+longDescription: Oper helps restaurants, hotels, warehouses, and other frontline businesses create, assign, and track staff training. Managers build courses with AI and assign them by team or location; workers learn in short lessons on their phones. When I joined, the product had grown faster than its design foundation — screens had piled up in one heavy file, components drifted between views, and type did not consistently follow the system. The team needed a single source of truth engineers could build from and a product credible enough to show first customers.
+additionalDescription: As sole product designer I worked directly with the founder on the UI end to end — information architecture, flows, components, pricing layout, and design-to-code QA. Weekly reviews and async sync kept a small team moving without endless back-and-forth. I split the overloaded working file into a proposals space and a final MVP file with every screen, finished components, and the design system. From there I completed the AI course-creation interaction, the skills flow, empty states, language and audio settings, lesson rating, and mobile toast patterns aligned to the system. Engineering published live component catalogs for web and mobile; I audited the build against design in a structured comparison page when automated tools could not reach production. Before launch I simplified what the MVP did not need — inline editing over extra metadata, a pricing layout with a highlighted middle tier, and Enterprise routed to book a call. By early November the design was considered ready to sell; the product froze so the team could focus on first customers. The work left one product file and one system that web admin and mobile learner could share.
 stack:
   - figma
   - typescript
@@ -27,38 +27,40 @@ stack:
   - tailwind
   - nodejs
   - vercel
+  - docker
+  - flyio
 images:
   - src: /images/projects/oper/details/01-dashboard-overview.png
-    caption: Dashboard — progress and team health at a glance
+    caption: Admin dashboard — two audiences, web and mobile
     width: 1440
     height: 1024
-    wrapperClassName: 'md:h-auto md:justify-start [&_img]:h-auto [&_img]:w-full'
+    wrapperClassName: 'image-fill p-0 md:h-auto md:justify-start'
   - src: /images/projects/oper/details/02-onboarding-tour.png
     caption: Product tour — guiding admins to their first win
     width: 1440
     height: 1024
-    wrapperClassName: 'md:h-auto md:justify-start [&_img]:h-auto [&_img]:w-full'
+    wrapperClassName: 'image-fill p-0 md:h-auto md:justify-start'
   - src: /images/projects/oper/details/03-ai-authoring.png
-    caption: AI authoring — drafting lessons from documents and prompts
+    caption: AI course creation — from topic or document to draft review
     width: 1440
     height: 1024
-    wrapperClassName: 'md:h-auto md:justify-start max-md:pb-0! [&_img]:h-auto [&_img]:w-full'
+    wrapperClassName: 'image-fill p-0 md:h-auto md:justify-start max-md:pb-0!'
   - src: /images/projects/oper/details/04-lesson-editor.png
     caption: Lesson editor — split view for content and structure
     width: 1440
     height: 1024
-    wrapperClassName: 'md:h-auto md:justify-start max-md:pb-0! [&_img]:h-auto [&_img]:w-full'
+    wrapperClassName: 'image-fill p-0 md:h-auto md:justify-start max-md:pb-0!'
   - src: /images/projects/oper/details/05-training-library.png
     caption: Training library — discover and publish content at scale
     width: 1440
     height: 1024
-    wrapperClassName: 'md:h-auto md:justify-start [&_img]:h-auto [&_img]:w-full'
+    wrapperClassName: 'image-fill p-0 md:h-auto md:justify-start'
 highlights:
-  - Defined navigation, sidebar, and layout system for admin and learner surfaces
-  - Designed onboarding and product tour flows that reduce time-to-first-lesson
-  - Shaped AI-assisted authoring and lesson editor patterns for content teams
-  - Built dashboard, groups, locations, and library views for multi-site operations
-  - Delivered Figma specs and UI patterns aligned with production components
+  - Restructured one sprawling Figma file into proposals vs. MVP source of truth
+  - Made components and type consistent across web admin and mobile learner
+  - Shipped core flows — AI course creation, skills, onboarding, and lesson rating
+  - Extended the design system (toasts, cards, menus) and aligned coded catalogs with design
+  - Ran design vs. build QA and simplified pricing and course editing before go-to-market
 moreProjects:
   - vrib
   - mikescales

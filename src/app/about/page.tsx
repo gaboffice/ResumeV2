@@ -7,16 +7,7 @@ import { StackGrid } from '@/components/stack-grid';
 import { getServerLocale } from '@/lib/i18n.server';
 import { getAllProjects } from '@/lib/projects';
 
-const MY_STACK = [
-  'typescript',
-  'nextjs',
-  'figma',
-  'nodejs',
-  'vercel',
-  'tailwind',
-  'docker',
-  'flyio',
-];
+const MY_STACK = ['figma', 'notion', 'slack', 'github'];
 
 export default async function AboutPage() {
   const locale = await getServerLocale();

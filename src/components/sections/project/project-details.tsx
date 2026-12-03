@@ -64,7 +64,10 @@ interface ProjectDetailsProps {
   highlights: string[];
 }
 
-const ImageCard = ({ image }: { image: ProjectImage }) => (
+const ImageCard = ({ image }: { image: ProjectImage }) => {
+  const imageFill = image.wrapperClassName?.includes('image-fill');
+
+  return (
   <div className="flex flex-col gap-5">
     <Card
       className={cn(
@@ -72,13 +75,31 @@ const ImageCard = ({ image }: { image: ProjectImage }) => (
         image.wrapperClassName,
       )}
     >
-      <CardContent className="relative">
-        <Image
-          src={image.src}
-          alt={image.caption || ''}
-          width={image.width}
-          height={image.height}
-        />
+      <CardContent
+        className={cn('relative', imageFill && 'w-full p-0')}
+      >
+        {imageFill ? (
+          <div
+            className="relative w-full"
+            style={{ aspectRatio: `${image.width} / ${image.height}` }}
+          >
+            <Image
+              src={image.src}
+              alt={image.caption || ''}
+              fill
+              sizes="(max-width: 768px) 100vw, min(100vw, 896px)"
+              className={cn('object-cover', image.className)}
+            />
+          </div>
+        ) : (
+          <Image
+            src={image.src}
+            alt={image.caption || ''}
+            width={image.width}
+            height={image.height}
+            className={image.className}
+          />
+        )}
       </CardContent>
     </Card>
     {image.caption && (
@@ -87,4 +108,5 @@ const ImageCard = ({ image }: { image: ProjectImage }) => (
       </p>
     )}
   </div>
-);
+  );
+};
