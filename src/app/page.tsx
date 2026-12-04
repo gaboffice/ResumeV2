@@ -11,7 +11,7 @@ export default async function Home() {
     <>
       <Hero />
       <SelectedWork />
-      <StackGrid stack={stack} />
+      <StackGrid stack={stack} inset />
       <About />
       <Experience />
     </>

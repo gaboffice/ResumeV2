@@ -13,6 +13,7 @@ interface StackGridProps {
   stack: string[];
   title?: string;
   layout?: 'default' | 'project';
+  inset?: boolean;
   className?: string;
 }
 
@@ -20,11 +21,38 @@ export function StackGrid({
   stack,
   title = 'My Tools',
   layout = 'default',
+  inset = false,
   className,
 }: StackGridProps) {
   const { locale } = useLanguage();
   const isPt = locale === 'pt-BR';
   const stackItems = getStackItems(stack);
+  const heading = (
+    <h2 className="text-2xl leading-none" translate="no">
+      {title === 'My Tools' && isPt
+        ? 'Minhas ferramentas'
+        : title === 'My stack' && isPt
+          ? 'Minha stack'
+          : title}
+    </h2>
+  );
+  const list = (
+    <ul className="flex flex-wrap items-center gap-4.25 lg:justify-between">
+      {stackItems.map((item) => (
+        <Tooltip key={item.name}>
+          <TooltipTrigger asChild>
+            <li
+              className="group bg-muted flex size-25 shrink-0 items-center justify-center rounded-3xl"
+              style={{ '--brand-color': item.color } as React.CSSProperties}
+            >
+              <item.Icon className="text-muted-foreground size-9 transition-colors group-hover:text-[var(--brand-color)]" />
+            </li>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">{item.name}</TooltipContent>
+        </Tooltip>
+      ))}
+    </ul>
+  );
 
   return (
     <section
@@ -35,40 +63,17 @@ export function StackGrid({
       )}
       translate="no"
     >
-      <div className="md:container">
-        <h2 className="text-2xl leading-none" translate="no">
-          {title === 'My Tools' && isPt
-            ? 'Minhas ferramentas'
-            : title === 'My stack' && isPt
-              ? 'Minha stack'
-              : title}
-        </h2>
-      </div>
-      <ul
-        className={cn(
-          'flex flex-wrap items-center gap-4.25 lg:justify-between',
-        )}
-      >
-        {stackItems.map((item) => (
-          <Tooltip key={item.name}>
-            <TooltipTrigger asChild>
-              <li
-                className={cn(
-                  'group bg-muted flex size-25 shrink-0 items-center justify-center rounded-3xl',
-                )}
-                style={{ '--brand-color': item.color } as React.CSSProperties}
-              >
-                <item.Icon
-                  className={cn(
-                    'text-muted-foreground size-9 transition-colors group-hover:text-[var(--brand-color)]',
-                  )}
-                />
-              </li>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">{item.name}</TooltipContent>
-          </Tooltip>
-        ))}
-      </ul>
+      {inset ? (
+        <div className="space-y-10 md:container">
+          {heading}
+          {list}
+        </div>
+      ) : (
+        <>
+          <div className="md:container">{heading}</div>
+          {list}
+        </>
+      )}
     </section>
   );
 }

@@ -53,7 +53,7 @@ const Hero = () => {
       style={{ opacity }}
     >
       <motion.div
-        className="relative size-16 overflow-hidden rounded-full"
+        className="relative size-[86px] overflow-hidden rounded-full"
         variants={itemVariants}
         style={{ y: avatarY }}
         whileHover={{ scale: 1.1, rotate: 5 }}
@@ -63,6 +63,7 @@ const Hero = () => {
           src="/images/home/avatar.webp"
           alt="Gabo's avatar"
           fill
+          sizes="86px"
           className="rounded-full object-cover"
           priority
         />

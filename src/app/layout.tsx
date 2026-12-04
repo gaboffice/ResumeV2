@@ -8,6 +8,7 @@ import Footer from '@/components/layout/footer';
 import Navbar from '@/components/layout/navbar';
 import { AutoPageTranslate } from '@/components/providers/auto-page-translate';
 import { LanguageProvider } from '@/components/providers/language-provider';
+import { SmoothScroll } from '@/components/providers/smooth-scroll';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { SITE } from '@/lib/constants';
@@ -98,6 +99,7 @@ export default async function RootLayout({
             <TooltipProvider delayDuration={300}>
               <LanguageProvider initialLocale={locale}>
                 <AutoPageTranslate />
+                <SmoothScroll />
                 <Navbar />
                 <main className="flex-1">{children}</main>
                 <Footer />
