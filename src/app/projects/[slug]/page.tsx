@@ -54,6 +54,8 @@ export default async function ProjectPage({
         heroPreviews={frontmatter.heroPreviews}
         heroInteractiveUrl={frontmatter.heroInteractiveUrl}
         heroInteractiveImage={frontmatter.heroInteractiveImage}
+        mobilePreviews={frontmatter.mobilePreviews}
+        featureHighlights={frontmatter.featureHighlights}
         longDescription={frontmatter.longDescription}
         wrapperClassName={frontmatter.wrapperClassName}
         imageClassName={frontmatter.imageClassName}
@@ -69,6 +71,7 @@ export default async function ProjectPage({
         images={frontmatter.images}
         additionalDescription={frontmatter.additionalDescription}
         highlights={frontmatter.highlights}
+        showHighlights={!frontmatter.featureHighlights?.length}
       />
 
       <MoreProjects projects={moreProjects} />

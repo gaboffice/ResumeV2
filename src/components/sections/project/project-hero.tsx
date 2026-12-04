@@ -7,6 +7,11 @@ import { cn } from '@/lib/utils';
 
 import { ProjectHeroCarousel } from './project-hero-carousel';
 import { ProjectHeroLivePreview } from './project-hero-live-preview';
+import {
+  ProjectMobileShowcase,
+  type FeatureHighlight,
+  type MobilePreview,
+} from './project-mobile-showcase';
 
 interface ProjectHeroProps {
   name: string;
@@ -17,6 +22,8 @@ interface ProjectHeroProps {
   heroPreviews?: string[];
   heroInteractiveUrl?: string;
   heroInteractiveImage?: string;
+  mobilePreviews?: MobilePreview[];
+  featureHighlights?: FeatureHighlight[];
   longDescription: string;
   wrapperClassName?: string;
   imageClassName?: string;
@@ -31,6 +38,8 @@ const ProjectHero = async ({
   heroPreviews,
   heroInteractiveUrl,
   heroInteractiveImage,
+  mobilePreviews,
+  featureHighlights,
   longDescription,
   wrapperClassName,
   imageClassName,
@@ -77,7 +86,13 @@ const ProjectHero = async ({
         </div>
       </div>
       <div className="bigger-container my-15 md:my-18">
-        {heroInteractiveUrl || heroInteractiveImage ? (
+        {mobilePreviews?.length ? (
+          <ProjectMobileShowcase
+            name={name}
+            images={mobilePreviews}
+            highlights={featureHighlights ?? []}
+          />
+        ) : heroInteractiveUrl || heroInteractiveImage ? (
           <ProjectHeroLivePreview
             title={name}
             url={heroInteractiveUrl ?? liveUrl}

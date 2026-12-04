@@ -2,50 +2,70 @@
 id: '4'
 name: CloQ
 slug: cloq
-description: Brazilian fintech — nano-credit app for financial inclusion (UI/UX)
+description: Nano-credit app that builds a positive credit history (UI/UX)
 href: '#'
 image: /images/projects/cloq/cover.webp
 category: personal
-liveUrl: https://cloq.com.br/
-sourceUrl: https://cloq.com.br/
-longDescription: CloQ is a Brazilian fintech that helps people with little or no formal credit history access nano-loans through a mobile app — a path into the financial system rather than a substitute for traditional banks. The product mixes behavioral scoring, clear credit journeys, and human support for users who are often excluded by legacy bureau logic. I joined as a product designer alongside the lead designer, staying close to discovery, flows, and UI from early concepts through handoff.
-additionalDescription: Day to day I paired with the principal designer across research synthesis, journey mapping, wireframes, high-fidelity screens, and design-system updates in Figma. I sat in critiques, aligned with product and engineering on scope, and translated complex credit and KYC steps into layouts that felt legible on small screens. When the roadmap needed extra capacity, I owned feature slices end to end — from empty and edge states through specs the team could build without guesswork. That mix of collaboration and solo delivery taught me how regulated, trust-heavy products still need the same clarity as any consumer app.
+liveUrl: https://cloq.app/
+sourceUrl: https://cloq.app/
+longDescription: CloQ is a nano-credit app for people traditional banks and bureaus leave out. Loans stay small on purpose — a first request starts around the equivalent of USD 25 and can grow toward a few hundred dollars as installments are paid on time — and approval leans on a behavioral score, not only income or a legacy bureau file. Signup asks for an ID and proof of address. There is no upfront deposit, copy stays in everyday language, and a waitlist keeps support human instead of opening the door to everyone at once. Public positioning lives at cloq.app (“Nano Loans, Big Impact”); the product itself runs in Brazil.
+additionalDescription: I worked as an interaction designer next to the lead designer on the mobile journey and the emails that carry people through it. On the request flow, the screen is a short stack of decisions — how much, when the first installment is due, how many payments, why the money is needed, and what they would do if the request is declined — then a clear waiting state (usually reviewed within one business day) and a pre-accepted state before anything is signed. After approval, the contract path confirms the bank account and email, shows each due date next to interest and CET in the open, and breaks signing into three steps — a security selfie, the CloQ contract, and the promissory note — before the deposit wait. Around that, lifecycle emails cover account confirmation, the waitlist (“your turn hasn’t come yet, and why”), the invite when a spot opens, a nudge to finish signup, and VerifiQ guidance for sending a utility bill as proof of address. In the app, CloQuies turn on-time payments into limit (1 CloQuie = R$ 1 more on the next tier), with status levels such as Pedra and Bronze sitting next to credit history and a small benefits shelf. The constraint throughout was trust on a small screen — regulated steps, no fine print, and language someone who is not used to banks can finish.
 stack:
   - figma
   - notion
   - slack
-images:
-  - src: /images/projects/cloq/01.webp
-    caption: App experience — credit and onboarding at a glance
-    width: 573
-    height: 80
-    wrapperClassName: '[&>div]:max-md:pe-0! [&_img]:translate-x-4'
-  - src: /images/projects/cloq/02.webp
-    caption: Key flows across the mobile journey
-    width: 600
-    height: 240
-    wrapperClassName: '[&>div]:max-md:pe-0! max-md:pb-0! [&_img]:translate-y-1 [&_img]:translate-x-1'
-  - src: /images/projects/cloq/03.webp
-    caption: UI detail — states and hierarchy on device
-    width: 210
-    height: 250
-    wrapperClassName: 'max-md:pb-0! [&_img]:translate-y-4'
-  - src: /images/projects/cloq/04.webp
-    caption: Feature exploration — patterns for trust and clarity
-    width: 250
-    height: 234
-    wrapperClassName: 'max-md:pb-0! [&_img]:translate-y-4'
-  - src: /images/projects/cloq/05.webp
-    caption: System consistency across core screens
-    width: 488
-    height: 128
-    wrapperClassName: '[&>div]:max-md:pe-0! [&_img]:translate-x-4'
+mobilePreviews:
+  - src: /images/projects/cloq/carousel/01-request.webp
+    alt: Nano-loan request — amount, dates, and purpose
+  - src: /images/projects/cloq/carousel/02-amount.webp
+    alt: Choose how much is needed
+  - src: /images/projects/cloq/carousel/03-first-due.webp
+    alt: Choose the first installment date
+  - src: /images/projects/cloq/carousel/04-installments.webp
+    alt: Choose how many installments
+  - src: /images/projects/cloq/carousel/05-reason.webp
+    alt: Why the nano-loan is needed
+  - src: /images/projects/cloq/carousel/06-submitted.webp
+    alt: Request received — review within one business day
+  - src: /images/projects/cloq/carousel/07-preaccepted.webp
+    alt: Request pre-accepted
+  - src: /images/projects/cloq/carousel/08-bank.webp
+    alt: Confirm the bank account for the deposit
+  - src: /images/projects/cloq/carousel/09-schedule.webp
+    alt: Installment dates with interest and CET
+  - src: /images/projects/cloq/carousel/10-generating.webp
+    alt: Generating the contract
+  - src: /images/projects/cloq/carousel/11-sign.webp
+    alt: Sign with a selfie, the CloQ contract, and the promissory note
+  - src: /images/projects/cloq/carousel/12-signed.webp
+    alt: Signatures sent — waiting for the deposit
+  - src: /images/projects/cloq/carousel/13-late.webp
+    alt: Late installment in credit history
+  - src: /images/projects/cloq/carousel/14-renegotiate.webp
+    alt: Renegotiation steps — selfie and new contract
+  - src: /images/projects/cloq/carousel/15-new-terms.webp
+    alt: New renegotiation terms
+  - src: /images/projects/cloq/carousel/16-accepted.webp
+    alt: Renegotiation accepted
+featureHighlights:
+  - title: Nano-loan request
+    slide: 0
+    description: Five decisions on one screen — how much, when the first installment is due, how many payments, why the money is needed, and what they would do if the request is declined. Then a waiting state and a pre-accepted state, in everyday language.
+  - title: Contract in the open
+    slide: 7
+    description: Confirms the bank account, lists every due date next to interest and CET, and splits signing into a security selfie, the CloQ contract, and the promissory note before the deposit wait.
+  - title: Renegotiation
+    slide: 12
+    description: A late payment stays visible in credit history, with a way through — new terms, a selfie, and a renegotiation contract — instead of a dead end.
+  - title: Skills
+    description: Interaction design next to the lead designer. Mobile UI for a regulated flow, plain-language information design, and Figma specs the team could build without guesswork. Day to day that lived in Figma, Notion, and Slack.
+images: []
 highlights:
-  - Paired with the lead designer across discovery, flows, and Figma handoff
-  - Shaped mobile UI for credit journeys, onboarding, and trust-heavy moments
-  - Delivered owned feature slices — from concept through build-ready specs
-  - Kept patterns aligned with the product design system as the app evolved
-  - Balanced regulatory complexity with interfaces that stay clear on small screens
+  - Shaped the nano-loan request — amount, first due date, installments, purpose, and a fallback if declined
+  - Mapped the contract path — bank and email check, installment calendar with interest and CET, selfie plus two signatures
+  - Wrote the waitlist and invite emails in plain language, including VerifiQ proof-of-address help
+  - Tied on-time payments to CloQuies and status tiers so limit growth is visible in the app
+  - Kept regulated steps legible for people with little formal credit history and low tolerance for fine print
 moreProjects:
   - oper
   - vrib

@@ -9,6 +9,7 @@ const ProjectDetails = async ({
   images,
   additionalDescription,
   highlights,
+  showHighlights = true,
 }: ProjectDetailsProps) => {
   const locale = await getServerLocale();
   const isPt = locale === 'pt-BR';
@@ -29,7 +30,7 @@ const ProjectDetails = async ({
         {additionalDescription}
       </p>
 
-      {/* Middle 3 images - grid layout */}
+      {middleImages.length > 0 && (
       <div className="hero-padding space-y-15 pt-0! md:space-y-18">
         {/* First row: 2 columns */}
         <div className="grid gap-10 md:grid-cols-2">
@@ -38,10 +39,11 @@ const ProjectDetails = async ({
           ))}
         </div>
         {/* Second row: full width */}
-        <ImageCard image={middleImages[2]} />
+        {middleImages[2] ? <ImageCard image={middleImages[2]} /> : null}
       </div>
+      )}
 
-      {/* Highlights */}
+      {showHighlights ? (
       <div className="container space-y-10">
         <h2 className="text-2xl leading-none">{isPt ? 'Destaques' : 'Highlights'}</h2>
         <ul className="text-muted-foreground ms-7 space-y-2 text-lg">
@@ -52,6 +54,7 @@ const ProjectDetails = async ({
           ))}
         </ul>
       </div>
+      ) : null}
     </section>
   );
 };
@@ -62,6 +65,7 @@ interface ProjectDetailsProps {
   images: ProjectImage[];
   additionalDescription: string;
   highlights: string[];
+  showHighlights?: boolean;
 }
 
 const ImageCard = ({ image }: { image: ProjectImage }) => {

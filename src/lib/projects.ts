@@ -38,6 +38,14 @@ async function enrichProjectFrontmatter(
     heroInteractiveImage: frontmatter.heroInteractiveImage
       ? await versionPublicAsset(frontmatter.heroInteractiveImage)
       : frontmatter.heroInteractiveImage,
+    mobilePreviews: frontmatter.mobilePreviews
+      ? await Promise.all(
+          frontmatter.mobilePreviews.map(async (preview) => ({
+            ...preview,
+            src: await versionPublicAsset(preview.src),
+          })),
+        )
+      : frontmatter.mobilePreviews,
     images: await Promise.all(
       frontmatter.images.map(async (image) => ({
         ...image,

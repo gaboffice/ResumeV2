@@ -7,6 +7,17 @@ export interface ProjectImage {
   height: number;
 }
 
+export interface ProjectMobilePreview {
+  src: string;
+  alt: string;
+}
+
+export interface ProjectFeatureHighlight {
+  title: string;
+  description: string;
+  slide?: number;
+}
+
 export interface ProjectFrontmatter {
   id: string;
   name: string;
@@ -18,6 +29,8 @@ export interface ProjectFrontmatter {
   heroPreviews?: string[];
   heroInteractiveUrl?: string;
   heroInteractiveImage?: string;
+  mobilePreviews?: ProjectMobilePreview[];
+  featureHighlights?: ProjectFeatureHighlight[];
   wrapperClassName?: string;
   imageClassName?: string;
   cardClassName?: string;
