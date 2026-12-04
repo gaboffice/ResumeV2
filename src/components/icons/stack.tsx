@@ -12,6 +12,12 @@ export const NextJsIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+export const FigJamIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M14.324 22.53a5.368 5.368 0 1 1 0-10.736 5.368 5.368 0 0 1 0 10.736zm0-8.368a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM7.868 11.53a5.368 5.368 0 1 1 0-10.736 5.368 5.368 0 0 1 0 10.736zm0-8.368a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+  </svg>
+);
+
 export const FigmaIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
     <path

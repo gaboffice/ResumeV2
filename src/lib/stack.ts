@@ -1,5 +1,6 @@
 import {
   DockerIcon,
+  FigJamIcon,
   FigmaIcon,
   FlyIoIcon,
   NextJsIcon,
@@ -22,6 +23,7 @@ export const stackConfig: Record<string, StackItem> = {
   typescript: { name: 'TypeScript', Icon: TypeScriptIcon, color: '#3178C6' },
   nextjs: { name: 'Next.js', Icon: NextJsIcon, color: '#000000' },
   figma: { name: 'Figma', Icon: FigmaIcon, color: '#F24E1E' },
+  figjam: { name: 'FigJam', Icon: FigJamIcon, color: '#A259FF' },
   notion: { name: 'Notion', Icon: NotionIcon, color: '#000000' },
   slack: { name: 'Slack', Icon: SlackIcon, color: '#4A154B' },
   github: { name: 'GitHub', Icon: GithubIcon, color: '#181717' },
