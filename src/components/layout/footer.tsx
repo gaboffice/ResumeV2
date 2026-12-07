@@ -1,22 +1,29 @@
 'use client';
 
-import { motion, useInView } from 'motion/react';
 import Link from 'next/link';
-import { useRef } from 'react';
 
+import { useLanguage } from '@/components/providers/language-provider';
+import { Button } from '@/components/ui/button';
+import { CONTACT_EMAIL } from '@/lib/constants';
 
 const Footer = () => {
-  const graphRef = useRef(null);
-  const isInView = useInView(graphRef, { once: true, margin: '-100px' });
+  const { locale } = useLanguage();
+  const isPt = locale === 'pt-BR';
 
   return (
-    <footer className="section-padding container space-y-37.5 pb-16!">
-      <div className="flex justify-center">
+    <footer className="section-padding container pb-36!">
+      <div className="flex flex-col items-center gap-8">
+        <Button asChild className="h-auto rounded-md px-8 py-3.5 text-base">
+          <Link href="/contact" className="notranslate" translate="no">
+            {isPt ? 'Briefing para um trabalho' : 'Start a project'}
+          </Link>
+        </Button>
         <Link
-          href="mailto:gabo04.office@gmail.com"
-          className="link-underline text-lg"
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="link-underline notranslate text-lg"
+          translate="no"
         >
-          gabo04.office@gmail.com
+          {CONTACT_EMAIL}
         </Link>
       </div>
     </footer>
