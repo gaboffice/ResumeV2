@@ -1,10 +1,10 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
 import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -23,28 +23,31 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+const readLocaleCookie = () => {
+  const match = document.cookie.match(
+    new RegExp(`(?:^|; )${LOCALE_COOKIE_NAME}=([^;]*)`),
+  );
+  return normalizeLocale(match ? decodeURIComponent(match[1]) : null);
+};
+
 type LanguageProviderProps = {
-  initialLocale: Locale;
   children: ReactNode;
 };
 
-export const LanguageProvider = ({
-  initialLocale,
-  children,
-}: LanguageProviderProps) => {
-  const router = useRouter();
-  const pathname = usePathname();
-  const [locale, setLocaleState] = useState<Locale>(normalizeLocale(initialLocale));
+export const LanguageProvider = ({ children }: LanguageProviderProps) => {
+  const [locale, setLocaleState] = useState<Locale>('en');
 
-  const setLocale = useCallback(
-    (nextLocale: Locale) => {
-      setLocaleState(nextLocale);
-      document.cookie = `${LOCALE_COOKIE_NAME}=${encodeURIComponent(nextLocale)}; path=/; max-age=31536000; samesite=lax`;
-      router.refresh();
-      router.prefetch(pathname);
-    },
-    [pathname, router],
-  );
+  useEffect(() => {
+    const stored = readLocaleCookie();
+    setLocaleState(stored);
+    document.documentElement.lang = stored;
+  }, []);
+
+  const setLocale = useCallback((nextLocale: Locale) => {
+    setLocaleState(nextLocale);
+    document.documentElement.lang = nextLocale;
+    document.cookie = `${LOCALE_COOKIE_NAME}=${encodeURIComponent(nextLocale)}; path=/; max-age=31536000; samesite=lax`;
+  }, []);
 
   const value = useMemo(
     () => ({

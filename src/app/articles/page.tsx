@@ -1,21 +1,20 @@
-import { getServerLocale } from '@/lib/i18n.server';
+import { LocaleText } from '@/components/locale-text';
 
-export default async function ArticlesPage() {
-  const locale = await getServerLocale();
-  const isPt = locale === 'pt-BR';
-
+export default function ArticlesPage() {
   return (
-    <>
-      <section className="hero-padding container flex flex-col gap-5">
-        <h1 className="text-3xl md:text-4xl">
-          {isPt ? 'Artigos e anotacoes' : 'Articles & notes'}
-        </h1>
-        <p className="text-muted-foreground text-lg leading-none">
-          {isPt
-            ? 'Os artigos estao indisponiveis no momento.'
-            : 'Articles are currently unavailable.'}
-        </p>
-      </section>
-    </>
+    <section className="hero-padding container flex flex-col gap-5">
+      <LocaleText
+        as="h1"
+        className="text-3xl md:text-4xl"
+        en="Articles & notes"
+        pt="Artigos e anotacoes"
+      />
+      <LocaleText
+        as="p"
+        className="text-muted-foreground text-lg leading-none"
+        en="Articles are currently unavailable."
+        pt="Os artigos estao indisponiveis no momento."
+      />
+    </section>
   );
 }

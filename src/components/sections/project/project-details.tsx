@@ -1,18 +1,16 @@
 import Image from 'next/image';
 
+import { LocaleText } from '@/components/locale-text';
 import { Card, CardContent } from '@/components/ui/card';
-import { getServerLocale } from '@/lib/i18n.server';
 import { ProjectImage } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
-const ProjectDetails = async ({
+const ProjectDetails = ({
   images,
   additionalDescription,
   highlights,
   showHighlights = true,
 }: ProjectDetailsProps) => {
-  const locale = await getServerLocale();
-  const isPt = locale === 'pt-BR';
   const topImages = images.slice(0, 2);
   const middleImages = images.slice(2, 5);
 
@@ -45,7 +43,12 @@ const ProjectDetails = async ({
 
       {showHighlights ? (
       <div className="container space-y-10">
-        <h2 className="text-2xl leading-none">{isPt ? 'Destaques' : 'Highlights'}</h2>
+        <LocaleText
+          as="h2"
+          className="text-2xl leading-none"
+          en="Highlights"
+          pt="Destaques"
+        />
         <ul className="text-muted-foreground ms-7 space-y-2 text-lg">
           {highlights.map((highlight, index) => (
             <li key={index} className="list-disc">

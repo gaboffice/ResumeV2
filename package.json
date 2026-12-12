@@ -6,6 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "bootstrap": "npm install",
+    "deploy": "next build",
+    "deploy-preview": "next build",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "prettier:format": "prettier --write ."

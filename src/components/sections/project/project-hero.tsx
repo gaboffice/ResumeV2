@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { LocaleText } from '@/components/locale-text';
 import { Card } from '@/components/ui/card';
-import { getServerLocale } from '@/lib/i18n.server';
 import { cn } from '@/lib/utils';
 
 import { ProjectHeroCarousel } from './project-hero-carousel';
@@ -29,7 +29,7 @@ interface ProjectHeroProps {
   imageClassName?: string;
 }
 
-const ProjectHero = async ({
+const ProjectHero = ({
   name,
   liveUrl,
   sourceUrl,
@@ -44,8 +44,6 @@ const ProjectHero = async ({
   wrapperClassName,
   imageClassName,
 }: ProjectHeroProps) => {
-  const locale = await getServerLocale();
-  const isPt = locale === 'pt-BR';
   const previewImages =
     heroPreviews ?? (heroPreview ? [heroPreview] : undefined);
   const hasBrowserPreview =
@@ -68,7 +66,7 @@ const ProjectHero = async ({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {isPt ? 'Ver online' : 'View live'}
+                <LocaleText en="View live" pt="Ver online" />
               </Link>
               <div className="bg-border h-4 w-px" />
             </>
@@ -81,7 +79,7 @@ const ProjectHero = async ({
               sourceUrl.startsWith('/') ? undefined : 'noopener noreferrer'
             }
           >
-            {isPt ? 'Codigo fonte' : 'Source code'}
+            <LocaleText en="Source code" pt="Codigo fonte" />
           </Link>
         </div>
       </div>

@@ -1,14 +1,16 @@
+'use client';
+
 import Image from 'next/image';
 
+import { useLanguage } from '@/components/providers/language-provider';
 import { Card } from '@/components/ui/card';
-import { getServerLocale } from '@/lib/i18n.server';
 
-const AboutHero = async () => {
-  const locale = await getServerLocale();
+const AboutHero = () => {
+  const { locale } = useLanguage();
   const isPt = locale === 'pt-BR';
 
   return (
-    <section className="hero-padding pb-12.5 md:pb-15 lg:pb-18.75">
+    <section className="hero-padding notranslate pb-12.5 md:pb-15 lg:pb-18.75" translate="no">
       <div className="container">
         <h1 className="text-3xl md:text-4xl">{isPt ? 'Sobre mim' : 'About me'}</h1>
       </div>

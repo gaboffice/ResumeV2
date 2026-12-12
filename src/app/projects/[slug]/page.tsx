@@ -11,8 +11,6 @@ import {
   getProjectBySlug,
   getProjectSlugs,
 } from '@/lib/projects';
-import { getServerLocale } from '@/lib/i18n.server';
-
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
@@ -26,8 +24,6 @@ export default async function ProjectPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const locale = await getServerLocale();
-  const isPt = locale === 'pt-BR';
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
 
@@ -63,7 +59,7 @@ export default async function ProjectPage({
 
       <StackGrid
         stack={frontmatter.stack}
-        title={isPt ? 'Stack do projeto' : 'Project stack'}
+        title="Project stack"
         layout="project"
       />
 

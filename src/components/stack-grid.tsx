@@ -33,7 +33,9 @@ export function StackGrid({
         ? 'Minhas ferramentas'
         : title === 'My stack' && isPt
           ? 'Minha stack'
-          : title}
+          : title === 'Project stack' && isPt
+            ? 'Stack do projeto'
+            : title}
     </h2>
   );
   const list = (

@@ -12,7 +12,6 @@ import { SmoothScroll } from '@/components/providers/smooth-scroll';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { SITE } from '@/lib/constants';
-import { getServerLocale } from '@/lib/i18n.server';
 
 const funnelSans = Funnel_Sans({
   variable: '--font-funnel-sans',
@@ -78,15 +77,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getServerLocale();
-
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`flex min-h-screen flex-col antialiased ${funnelSans.variable}`}
       >
@@ -97,7 +94,7 @@ export default async function RootLayout({
         >
           <NuqsAdapter>
             <TooltipProvider delayDuration={300}>
-              <LanguageProvider initialLocale={locale}>
+              <LanguageProvider>
                 <AutoPageTranslate />
                 <SmoothScroll />
                 <Navbar />

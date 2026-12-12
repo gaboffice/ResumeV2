@@ -1,17 +1,15 @@
 import Link from 'next/link';
 
+import { LocaleText } from '@/components/locale-text';
 import { ProjectCard } from '@/components/project-card';
 import AboutFavorites from '@/components/sections/about-favorites';
 import AboutHero from '@/components/sections/about-hero';
 import { StackGrid } from '@/components/stack-grid';
-import { getServerLocale } from '@/lib/i18n.server';
 import { getAllProjects } from '@/lib/projects';
 
 const MY_STACK = ['figma', 'figjam', 'notion', 'slack', 'github'];
 
 export default async function AboutPage() {
-  const locale = await getServerLocale();
-  const isPt = locale === 'pt-BR';
   const allProjects = await getAllProjects();
   const currentlyBuilding = allProjects.filter((p) =>
     ['oper', 'mikescales'].includes(p.slug),
@@ -27,14 +25,17 @@ export default async function AboutPage() {
 
       <section className="section-padding bigger-container space-y-10">
         <div className="container flex items-center justify-between">
-          <h2 className="text-2xl leading-none">
-            {isPt ? 'Construindo agora' : 'Currently building'}
-          </h2>
+          <LocaleText
+            as="h2"
+            className="text-2xl leading-none"
+            en="Currently building"
+            pt="Construindo agora"
+          />
           <Link
             href="/projects"
             className="link-underline text-lg leading-none"
           >
-            {isPt ? 'Ver todos' : 'View all'}
+            <LocaleText en="View all" pt="Ver todos" />
           </Link>
         </div>
 
